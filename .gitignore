@@ -1,0 +1,28 @@
+# AI configuration
+.cursorrules
+.agent/
+
+# Secrets & Environment
+.env
+.env.local
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log
+dist/
+build/
+.output/
+
+# IDEs
+.vscode/
+.idea/

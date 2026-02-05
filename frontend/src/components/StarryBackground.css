@@ -1,0 +1,127 @@
+/* Base Starry Background */
+.starry-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    animation-name: starTwinkle;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes starTwinkle {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+        box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+}
+
+/* 
+   Constellation Drawings (Blueprint Style)
+   Appears every few seconds, draws lines, then fades out.
+*/
+.constellation-wrapper {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    opacity: 0;
+    /* Fade in/out cycle */
+    animation: fadeInOut 6s infinite ease-in-out;
+}
+
+.constellation-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.constellation-path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 0.5;
+
+    /* "Drawing" effect */
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: drawPath 3s infinite linear;
+
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.8));
+    /* Nebula glow */
+}
+
+/* Light Mode Override */
+body.theme-light .constellation-path {
+    stroke: rgba(59, 130, 246, 0.4);
+    /* Blue blueprint lines */
+    filter: none;
+}
+
+.node {
+    fill: white;
+    opacity: 0.8;
+}
+
+body.theme-light .node {
+    fill: #3B82F6;
+}
+
+@keyframes drawPath {
+    0% {
+        stroke-dashoffset: 400;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInOut {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    20%,
+    80% {
+        opacity: 0.8;
+    }
+
+    /* Visible for middle part of cycle */
+}

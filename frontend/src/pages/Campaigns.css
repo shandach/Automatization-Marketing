@@ -1,0 +1,113 @@
+.campaigns-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-xl);
+}
+
+.campaigns-page .page-header h1 {
+    margin-bottom: var(--space-xs);
+}
+
+.campaigns-grid {
+    align-items: start;
+}
+
+.campaign-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.campaign-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.campaign-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.campaign-description {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.campaign-dates {
+    display: flex;
+    gap: var(--space-sm);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+}
+
+.date-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.date-item svg {
+    color: var(--color-red);
+}
+
+.campaign-actions {
+    display: flex;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+
+.btn-sm {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.8125rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+.campaign-stats-mini {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.stat-badge {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    background: var(--bg-hover);
+    border-radius: 4px;
+    color: var(--text-secondary);
+}
+
+.stat-badge.success {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.stat-badge.warning {
+    color: var(--warning);
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.stat-badge.error {
+    color: var(--error);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.section-header h2 {
+    margin: 0;
+}

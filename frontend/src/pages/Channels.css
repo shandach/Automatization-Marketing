@@ -1,0 +1,74 @@
+.channels-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-xl);
+}
+
+.channels-page .page-header h1 {
+    margin-bottom: var(--space-xs);
+}
+
+.channels-grid {
+    align-items: start;
+}
+
+.channel-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+}
+
+.channel-card.inactive {
+    opacity: 0.6;
+}
+
+.channel-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-hover));
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-inverse);
+}
+
+.channel-info h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-xs);
+}
+
+.channel-id {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-family: monospace;
+}
+
+.channel-description {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    margin-top: var(--space-sm);
+}
+
+.channel-status {
+    margin: var(--space-sm) 0;
+}
+
+.channel-actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+
+.form-hint {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}

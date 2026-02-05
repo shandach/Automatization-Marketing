@@ -1,0 +1,47 @@
+
+async def _attach_campaign_stats(db: AsyncSession, campaigns: list[Campaign]) -> list[Campaign]:
+    """Attach statistics to campaigns."""
+    if not campaigns:
+        return campaigns
+        
+    campaign_ids = [c.id for c in campaigns]
+    
+    # Query to count posts by status for these campaigns
+    query = (
+        select(Post.campaign_id, Post.status, func.count(Post.id))
+        .where(Post.campaign_id.in_(campaign_ids))
+        .group_by(Post.campaign_id, Post.status)
+    )
+    
+    result = await db.execute(query)
+    stats_data = result.all()
+    
+    # Process results
+    stats_map = {c_id: {"total": 0, "published": 0, "failed": 0, "scheduled": 0} for c_id in campaign_ids}
+    
+    for c_id, status, count in stats_data:
+        if c_id not in stats_map:
+            continue
+            
+        stats_map[c_id]["total"] += count
+        
+        if status == PostStatus.PUBLISHED:
+            stats_map[c_id]["published"] += count
+        elif status == PostStatus.FAILED:
+            stats_map[c_id]["failed"] += count
+        elif status == PostStatus.SCHEDULED:
+            stats_map[c_id]["scheduled"] += count
+            
+    # Attach to campaign objects
+    # We need to monkey-patch or ensure the schema picks it up. 
+    # Since Pydantic from_attributes=True reads from attributes, we can just set an attribute.
+    for campaign in campaigns:
+        c_stats = stats_map.get(campaign.id)
+        campaign.stats = CampaignStats(
+            total_posts=c_stats["total"],
+            published_posts=c_stats["published"],
+            failed_posts=c_stats["failed"],
+            scheduled_posts=c_stats["scheduled"]
+        )
+        
+    return campaigns

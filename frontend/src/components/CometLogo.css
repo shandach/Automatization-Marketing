@@ -1,0 +1,76 @@
+.comet-logo-container {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+}
+
+.comet-wrapper {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    z-index: 10;
+    /* 8s loop */
+    animation: cometSail 8s infinite ease-in-out;
+    opacity: 0;
+}
+
+.comet-head {
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8), 0 0 20px 5px rgba(99, 102, 241, 0.5);
+}
+
+.comet-tail {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
+    transform-origin: right center;
+    transform: translate(-100%, -50%) rotate(0deg);
+    /* Tail trails behind movement */
+    filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.8));
+}
+
+/* Light mode adjustment */
+body.theme-light .comet-head {
+    background: #3B82F6;
+    box-shadow: 0 0 10px 2px rgba(59, 130, 246, 0.6);
+}
+
+body.theme-light .comet-tail {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.8));
+}
+
+@keyframes cometSail {
+    0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    40% {
+        /* End position: cross the container */
+        transform: translate(250px, 100px) rotate(45deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translate(250px, 100px) rotate(45deg);
+        opacity: 0;
+    }
+}
